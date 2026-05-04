@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="site.css"/>
+    <title>Contact - SW-VYNTAZ</title>
+    <style>
+        .contact-produit{
+            max-width: 900px;
+            width: 90%;
+            margin: 120px auto 50px auto ;
+            padding-bottom: 100px;  
+        }
+        h1{
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 50px;
+            letter-spacing: 5px;
+            text-align: left;
+            border-bottom: 2px solid #000;
+            display: inline-block;
+            padding-bottom: 10px;   
+        }
+        .contact-info{
+            margin-bottom: 60px;
+            line-height: 1.8;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color:#333;
+        }
+        .contact-info p{
+            margin-bottom: 15px;
+        }
+        .contact-form{
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .form-row{
+            display: flex;
+            gap: 20px;
+        }
+        .contact-form input, .contact-form textarea{
+            width: 100%;
+            padding: 18px 0;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            font-size: 1rem;
+            text-transform: uppercase;
+            outline: none;
+            background: transparent;
+            transition: border-color 0.4s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus{
+            border-bottom: 2px solid black;
+        }
+        #btn-envoyer{
+            background-color: #000;
+            color: #fff;
+            padding: 20px 60px;
+            Border: 1px solid #000;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            align-self: flex-start;
+            transition: all 0.3s ease;
+            margin-top: 20px
+        }
+        #btn-envoyer:hover{
+            background-color: #fff;
+            color: #000;
+        }
+        .status-message{
+            margin-top: 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+     <header>
+        <nav class="lien">
+            <div class="menu-header">
+                <a href="accueil.html" class="logo">SW-VYNTAZ</a>
+                <ul class="menu">
+                    <li><a href="boutique.html">Boutique</a></li>
+                    <li><a href="propos.html">A propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="connexion.html">Connexion</a></li>
+                    <li><a href="panier.html">panier</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main class="contact-produit">
+        <h1>CONTACT</h1>
+        <section class="contact-info">
+            <p><stong>SUPPORT GÉNÉRAL ET STATUT DE LA COMMANDE: </stong> SUPPORT@SWVYNTAZ.COM</p>
+            <p><strong>DEMANDES DE PRESS, DE STYLE ET DE PARTENARIAT: </strong>PR@SWVYNTAZ.COM</p>
+            <p>VEUILLEZ PRÉVOIR<strong> 1 À 3 JOURS OUVRABLES </strong> POUR LES RÉPONSES AU SERVICE À LA CLIENTÈLE: <strong>DU LUNDI AU VENDREDI, DE 9h À 17H</strong></p>
+            <p>PENDANT LES PÉRIODES DES FETES, LES TEMPS DE RÉPONSE PEUVENT ÊTRE LÉGÈREMENT PLUS LONGS.</p> 
+        </section>
+        <form id="form-contact" class="contact-form">
+            <div class="form-row">
+                <input type="text" id="nom" placeholder="NOM" required>
+                <input type="email" id="email" placeholder="EMAIL" required>
+            </div>
+            <input type="text" id="telephone" placeholder="TÉLÉPHONE">
+            <textarea id="commentaire" placeholder="COMMENTAIRE" rows="5"></textarea>
+            <button type="submit" id="btn-envoyer">ENVOYER</button>
+            <div id="message-statut" class="status-message"></div>
+        </form>
+    </main>
+    <script src="contact.js"></script>
+
+                <footer class="site-footer">
+                <div class="footer-produit">
+                    <div class="footer-colonne">
+                        <a href="accueil.html" class="footer-logo">SW-VYNTAZ</a>
+                        <P class="footer-about">
+                            votre destination premium pour le denin vintage 
+                        </P>
+                        <div class="footer-socials">
+                            <a href="#">IG</a> 
+                            <a href="#">FB</a>
+                            <a href="#">X</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-colonne">
+                        <h3>boutique</h3>
+                        <ul>
+                            <li><a href="boutique.html">Tout voir</a></li>
+                            <li><a href="nouveauté.html">Nouveautés</a></li>
+                            <li><a href="jean.html">Jeans</a></li>
+                            <li><a href="accessoire.html">Accessoires</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-colonne">
+                        <h3>Informations</h3>
+                        <ul>
+                            <li><a href="propos.html">À propos</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="livraison.html">Livraison & Retours</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-colonne">
+                        <h3></h3>
+                        <p></p>
+                        <form class="Nouveautés-form">
+                            <input type="email" placeholder="votre email">
+                            <button type="submit">OK</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-copyright">
+                    <p></p>
+                </div>
+            </footer>
+    <script src="contact.js"></script>
+</body>
+</html>

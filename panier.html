@@ -1,0 +1,573 @@
+Panier · HTML
+Copier
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="site.css">
+    <title>Mon Panier — SW-VYNTAZ</title>
+    <style>
+        .panier-page {
+            margin-top: 120px;
+            padding: 0 20px 100px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .panier-page { margin-top: 120px; }
+ 
+        .panier-titre {
+            text-align: center;
+            font-size: clamp(24px, 5vw, 40px);
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            padding: 50px 0 40px;
+        }
+ 
+        /* GRILLE principale */
+        .panier-grille {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 60px;
+            align-items: start;
+        }
+ 
+        /* COLONNE GAUCHE — liste articles */
+        .panier-header {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 40px;
+            padding: 12px 0;
+            border-bottom: 2px solid #000;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: #555;
+        }
+ 
+        /* Ligne article */
+        .panier-ligne {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 40px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            gap: 10px;
+        }
+ 
+        .panier-ligne .nom-article {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+ 
+        .panier-ligne .prix-article {
+            font-size: 13px;
+        }
+ 
+        /* Contrôles quantité */
+        .quantite-controles {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+ 
+        .quantite-controles button {
+            width: 28px;
+            height: 28px;
+            background: transparent;
+            border: 1px solid #000;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+ 
+        .quantite-controles button:hover {
+            background: #000;
+            color: #fff;
+        }
+ 
+        .quantite-controles .qte-val {
+            font-size: 14px;
+            min-width: 20px;
+            text-align: center;
+        }
+ 
+        /* Bouton supprimer */
+        .btn-supprimer {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+            font-size: 18px;
+            transition: color 0.2s;
+            padding: 0;
+        }
+        .btn-supprimer:hover { color: #000; }
+ 
+        /* Panier vide */
+        .panier-vide {
+            text-align: center;
+            padding: 80px 0;
+            grid-column: 1 / -1;
+        }
+        .panier-vide p {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+        .btn-continuer {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: background 0.3s;
+        }
+        .btn-continuer:hover { background: #333; }
+ 
+        /* COLONNE DROITE */
+        .panier-resume {
+            background: #fff;
+            padding: 35px 30px;
+            position: sticky;
+            top: 120px;
+        }
+ 
+        .resume-titre {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+ 
+        .resume-ligne {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+ 
+        .resume-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 16px;
+            padding-top: 20px;
+            margin-top: 15px;
+            border-top: 2px solid #000;
+        }
+ 
+        /* Formulaire de commande */
+        .form-commande {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+ 
+        .form-commande input {
+            padding: 13px 0;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: transparent;
+            outline: none;
+            transition: border-color 0.3s;
+            width: 100%;
+        }
+ 
+        .form-commande input:focus {
+            border-bottom: 2px solid #000;
+        }
+ 
+        .form-commande input.erreur {
+            border-bottom: 2px solid #c0392b;
+        }
+ 
+        .form-commande .msg-erreur {
+            font-size: 11px;
+            color: #c0392b;
+            display: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-commande .msg-erreur.visible { display: block; }
+ 
+        .btn-commander {
+            width: 100%;
+            margin-top: 10px;
+            padding: 18px;
+            background: #000;
+            color: #fff;
+            border: none;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-commander:hover { background: #333; }
+        .btn-commander:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+ 
+        .confirmation-commande {
+            display: none;
+            background: #000;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+        .confirmation-commande.visible { display: block; }
+ 
+        @media (max-width: 900px) {
+            .panier-grille {
+                grid-template-columns: 1fr;
+            }
+            .panier-resume { position: static; }
+            .panier-header { display: none; }
+            .panier-ligne {
+                grid-template-columns: 1fr auto auto;
+                gap: 15px;
+            }
+            .panier-ligne .prix-article { display: none; }
+        }
+    </style>
+</head>
+<body>
+ 
+    <header>
+        <nav class="lien">
+            <div class="menu-header">
+                <a href="accueil.html" class="logo">SW-VYNTAZ</a>
+                <ul class="menu">
+                    <li><a href="boutique.html">Boutique</a></li>
+                    <li><a href="propos.html">A propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="connexion.html">Connexion</a></li>
+                    <li><a href="panier.html">Panier</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+ 
+    <main>
+        <div class="panier-page">
+            <h1 class="panier-titre">Votre Panier</h1>
+ 
+            <div class="panier-grille">
+ 
+                <!--  liste des articles -->
+                <div class="panier-liste">
+ 
+                    <div class="panier-header">
+                        <span>Article</span>
+                        <span>Prix</span>
+                        <span>Quantité</span>
+                        <span></span>
+                    </div>
+ 
+                    <!-- Les articles sont injectés ici par JavaScript -->
+                    <div id="contenu-panier"></div>
+ 
+                    <!-- Message panier vide -->
+                    <div id="message-vide" class="panier-vide" style="display:none;">
+                        <p>Votre panier est actuellement vide.</p>
+                        <a href="boutique.html" class="btn-continuer">Découvrir la boutique</a>
+                    </div>
+ 
+                </div>
+ 
+                <!-- résumé + formulaire commande -->
+                <div class="panier-resume">
+                    <p class="resume-titre">Résumé de la commande</p>
+ 
+                    <div class="resume-ligne">
+                        <span>Sous-total</span>
+                        <span id="sous-total">0,00 €</span>
+                    </div>
+                    <div class="resume-ligne">
+                        <span>Livraison</span>
+                        <span id="frais-livraison">Gratuite</span>
+                    </div>
+                    <div class="resume-total">
+                        <span>Total</span>
+                        <span id="total-final">0,00 €</span>
+                    </div>
+ 
+                    <!-- Formulaire de commande -->
+                    <form class="form-commande" id="form-commande" novalidate>
+                        <input type="text"  id="nom-client"     placeholder="Nom complet" required>
+                        <span class="msg-erreur" id="err-nom">Veuillez entrer votre nom.</span>
+ 
+                        <input type="email" id="email-client"   placeholder="Email" required>
+                        <span class="msg-erreur" id="err-email">Email invalide.</span>
+ 
+                        <input type="text"  id="adresse-client" placeholder="Adresse de livraison" required>
+                        <span class="msg-erreur" id="err-adresse">Veuillez entrer votre adresse.</span>
+ 
+                        <button type="submit" class="btn-commander" id="btn-commander">
+                            Commander
+                        </button>
+                    </form>
+ 
+                    <div class="confirmation-commande" id="confirmation-commande"></div>
+                </div>
+ 
+            </div>
+        </div>
+    </main>
+ 
+    <footer class="site-footer">
+        <div class="footer-produit">
+            <div class="footer-colonne">
+                <a href="accueil.html" class="footer-logo">SW-VYNTAZ</a>
+                <p class="footer-about">Votre destination premium pour le denim vintage.</p>
+            </div>
+            <div class="footer-colonne">
+                <h3>Boutique</h3>
+                <ul>
+                    <li><a href="boutique.html">Tout voir</a></li>
+                    <li><a href="jean.html">Jeans</a></li>
+                    <li><a href="accessoire.html">Accessoires</a></li>
+                </ul>
+            </div>
+            <div class="footer-colonne">
+                <h3>Informations</h3>
+                <ul>
+                    <li><a href="propos.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="livraison.html">Livraison & Retours</a></li>
+                </ul>
+            </div>
+            <div class="footer-colonne">
+                <form class="Nouveautés-form">
+                    <input type="email" placeholder="Votre email">
+                    <button type="submit">OK</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2026 SW-VYNTAZ — Créé par Ylana</p>
+        </div>
+    </footer>
+ 
+    <script src="site.js"></script>
+    <script>
+
+    /*PANIER */
+    
+ 
+    document.addEventListener('DOMContentLoaded', function () {
+ 
+        
+           //1. LECTURE DU PANIER 
+        let panier = JSON.parse(localStorage.getItem('monPanier')) || [];
+ 
+        
+           //2. AFFICHAGE DU PANIER 
+        function afficherPanier() {
+            const zone        = document.getElementById('contenu-panier');
+            const msgVide     = document.getElementById('message-vide');
+            const sousTotal   = document.getElementById('sous-total');
+            const totalFinal  = document.getElementById('total-final');
+            const livraison   = document.getElementById('frais-livraison');
+            const btnCommander = document.getElementById('btn-commander');
+ 
+            // Vider la zone d'affichage 
+            zone.innerHTML = '';
+ 
+            if (panier.length === 0) {
+                // Panier vide : afficher le message
+                msgVide.style.display = 'block';
+                sousTotal.textContent  = '0,00 €';
+                totalFinal.textContent = '0,00 €';
+                btnCommander.disabled  = true;
+                return;
+            }
+ 
+            msgVide.style.display = 'none';
+            btnCommander.disabled = false;
+ 
+            let totalGeneral = 0;
+ 
+            // Parcourir chaque produit avec forEach
+            panier.forEach(function (produit, index) {
+                const totalLigne = produit.prix * produit.quantite;
+                totalGeneral += totalLigne;
+ 
+                // Création d'un élément HTML dynamiquement
+                const ligne = document.createElement('div');
+                ligne.className = 'panier-ligne';
+ 
+                ligne.innerHTML =
+                    '<div class="nom-article">' + produit.nom + '</div>' +
+                    '<div class="prix-article">' + produit.prix.toFixed(2) + ' €</div>' +
+                    '<div class="quantite-controles">' +
+                        '<button class="btn-moins" data-index="' + index + '">−</button>' +
+                        '<span class="qte-val">' + produit.quantite + '</span>' +
+                        '<button class="btn-plus" data-index="' + index + '">+</button>' +
+                        '<span style="font-size:12px;color:#888;margin-left:8px;">(' + totalLigne.toFixed(2) + ' €)</span>' +
+                    '</div>' +
+                    '<button class="btn-supprimer" data-index="' + index + '" title="Supprimer">✕</button>';
+ 
+                zone.appendChild(ligne);
+            });
+ 
+            // Calcul du total 
+            sousTotal.textContent = totalGeneral.toFixed(2) + ' €';
+ 
+            // Livraison offerte dès 150 €
+            if (totalGeneral >= 150) {
+                livraison.textContent = 'Gratuite';
+                totalFinal.textContent = totalGeneral.toFixed(2) + ' €';
+            } else {
+                livraison.textContent = '6,90 €';
+                totalFinal.textContent = (totalGeneral + 6.90).toFixed(2) + ' €';
+            }
+ 
+            
+               //3. ÉVÉNEMENTS BOUTONS +/- et SUPPRIMER
+               
+ 
+            // Boutons "moins" : diminuer quantité ou supprimer si = 1
+            document.querySelectorAll('.btn-moins').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const idx = parseInt(this.dataset.index);
+                    if (panier[idx].quantite > 1) {
+                        panier[idx].quantite--;
+                    } else {
+                        panier.splice(idx, 1); // suppression 
+                    }
+                    localStorage.setItem('monPanier', JSON.stringify(panier)); 
+                    afficherPanier();
+                });
+            });
+ 
+            // Boutons "plus" : augmenter quantité
+            document.querySelectorAll('.btn-plus').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const idx = parseInt(this.dataset.index);
+                    panier[idx].quantite++;
+                    localStorage.setItem('monPanier', JSON.stringify(panier));
+                    afficherPanier();
+                });
+            });
+ 
+            // Boutons "supprimer"
+            document.querySelectorAll('.btn-supprimer').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const idx = parseInt(this.dataset.index);
+                    panier.splice(idx, 1);
+                    localStorage.setItem('monPanier', JSON.stringify(panier));
+                    afficherPanier();
+                });
+            });
+        }
+ 
+        // Premier affichage au chargement
+        afficherPanier();
+ 
+ 
+        
+           //4. FORMULAIRE DE COMMANDE — Validation JS
+           
+        const formCommande = document.getElementById('form-commande');
+ 
+        formCommande.addEventListener('submit', function (event) {
+            event.preventDefault(); // Empêche le rechargement 
+ 
+            const nom     = document.getElementById('nom-client');
+            const email   = document.getElementById('email-client');
+            const adresse = document.getElementById('adresse-client');
+            let valide    = true;
+ 
+            // Réinitialiser les erreurs
+            ['err-nom', 'err-email', 'err-adresse'].forEach(function (id) {
+                document.getElementById(id).classList.remove('visible');
+            });
+            [nom, email, adresse].forEach(function (champ) {
+                champ.classList.remove('erreur');
+            });
+ 
+            // Validation nom 
+            if (nom.value.trim() === '') {
+                document.getElementById('err-nom').classList.add('visible');
+                nom.classList.add('erreur');
+                valide = false;
+            }
+ 
+            // Validation email avec regex 
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!emailRegex.test(email.value.trim())) {
+                document.getElementById('err-email').classList.add('visible');
+                email.classList.add('erreur');
+                valide = false;
+            }
+ 
+            // Validation adresse
+            if (adresse.value.trim() === '') {
+                document.getElementById('err-adresse').classList.add('visible');
+                adresse.classList.add('erreur');
+                valide = false;
+            }
+ 
+            // Vérification panier non vide
+            if (panier.length === 0) {
+                alert('Votre panier est vide !');
+                return;
+            }
+ 
+            if (valide) {
+                // Afficher la confirmation 
+                const confirmation = document.getElementById('confirmation-commande');
+                confirmation.innerHTML =
+                    '✓ Commande confirmée !<br>' +
+                    'Merci ' + nom.value.trim() + '<br>' +
+                    'Un email de confirmation a été envoyé à ' + email.value.trim();
+                confirmation.classList.add('visible');
+ 
+                // Cacher le formulaire
+                formCommande.style.display = 'none';
+ 
+                // Vider le panier 
+                panier = [];
+                localStorage.setItem('monPanier', JSON.stringify(panier));
+ 
+                // Rafraîchir l'affichage du panier
+                afficherPanier();
+            }
+        });
+ 
+    });
+    </script>
+ 
+</body>
+</html>

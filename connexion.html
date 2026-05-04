@@ -1,0 +1,514 @@
+Connexion · HTML
+Copier
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="site.css">
+    <title>Connexion / Inscription — SW-VYNTAZ</title>
+    <style>
+        /* ---- PAGE CONNEXION ---- */
+        .auth-page {
+            margin-top: 120px;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px 80px;
+            background-color: #adaaaa;
+        }
+ 
+        .auth-container {
+            background: #fff;
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+ 
+        /* ---- ONGLETS ---- */
+        .auth-tabs {
+            grid-column: 1 / -1;
+            display: flex;
+            border-bottom: 2px solid #000;
+        }
+ 
+        .auth-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #f5f5f5;
+            border: none;
+            transition: all 0.3s;
+        }
+ 
+        .auth-tab.actif {
+            background: #000;
+            color: #fff;
+        }
+ 
+        .auth-tab:not(.actif):hover {
+            background: #e0e0e0;
+        }
+ 
+        /* ---- FORMULAIRES ---- */
+        .auth-form-section {
+            padding: 50px 40px;
+            display: none;
+            grid-column: 1 / -1;
+        }
+ 
+        .auth-form-section.visible {
+            display: block;
+        }
+ 
+        .auth-form-section h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+ 
+        .auth-form-section p.sous-titre {
+            font-size: 13px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+ 
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+ 
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+ 
+        .form-group label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #555;
+            font-weight: 600;
+        }
+ 
+        .form-group input {
+            padding: 14px 0;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            font-size: 14px;
+            background: transparent;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+ 
+        .form-group input:focus {
+            border-bottom: 2px solid #000;
+        }
+ 
+        .form-group input.erreur {
+            border-bottom: 2px solid #c0392b;
+        }
+ 
+        .msg-erreur {
+            font-size: 11px;
+            color: #c0392b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+ 
+        .msg-erreur.visible {
+            display: block;
+        }
+ 
+        .btn-auth {
+            margin-top: 10px;
+            padding: 18px;
+            background: #000;
+            color: #fff;
+            border: none;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+ 
+        .btn-auth:hover {
+            background: #333;
+        }
+ 
+        .auth-success {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #f0f0f0;
+            margin-top: 20px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+ 
+        .auth-success.visible {
+            display: block;
+        }
+ 
+        .lien-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+ 
+        .lien-switch span {
+            color: #000;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+ 
+        @media (max-width: 600px) {
+            .auth-form-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+    <header>
+        <nav class="lien">
+            <div class="menu-header">
+                <a href="accueil.html" class="logo">SW-VYNTAZ</a>
+                <ul class="menu">
+                    <li><a href="boutique.html">Boutique</a></li>
+                    <li><a href="propos.html">A propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="connexion.html">Connexion</a></li>
+                    <li><a href="panier.html">Panier</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+ 
+    <main class="auth-page">
+        <div class="auth-container">
+ 
+            <!-- ONGLETS -->
+            <div class="auth-tabs">
+                <button class="auth-tab actif" id="tab-connexion">Connexion</button>
+                <button class="auth-tab" id="tab-inscription">Inscription</button>
+            </div>
+ 
+            <!-- FORMULAIRE CONNEXION-->
+            <section class="auth-form-section visible" id="section-connexion">
+                <h2>Connexion</h2>
+                <p class="sous-titre">Accédez à votre espace client</p>
+ 
+                <form class="auth-form" id="form-connexion" novalidate>
+ 
+                    <div class="form-group">
+                        <label for="co-email">Adresse email</label>
+                        <input type="email" id="co-email" placeholder="votremail@exemple.com">
+                        <span class="msg-erreur" id="err-co-email">Veuillez entrer un email valide.</span>
+                    </div>
+ 
+                    <div class="form-group">
+                        <label for="co-mdp">Mot de passe</label>
+                        <input type="password" id="co-mdp" placeholder="Votre mot de passe">
+                        <span class="msg-erreur" id="err-co-mdp">Le mot de passe est obligatoire.</span>
+                    </div>
+ 
+                    <button type="submit" class="btn-auth">Se connecter</button>
+ 
+                    <div class="auth-success" id="success-connexion">
+                        ✓ Connexion réussie — Bienvenue !
+                    </div>
+                </form>
+ 
+                <p class="lien-switch">Pas encore de compte ? <span id="aller-inscription">Créer un compte</span></p>
+            </section>
+ 
+            <!-- FORMULAIRE INSCRIPTION-->
+            <section class="auth-form-section" id="section-inscription">
+                <h2>Inscription</h2>
+                <p class="sous-titre">Créez votre compte SW-VYNTAZ</p>
+ 
+                <form class="auth-form" id="form-inscription" novalidate>
+ 
+                    <div class="form-group">
+                        <label for="ins-prenom">Prénom</label>
+                        <input type="text" id="ins-prenom" placeholder="Votre prénom">
+                        <span class="msg-erreur" id="err-ins-prenom">Le prénom est obligatoire.</span>
+                    </div>
+ 
+                    <div class="form-group">
+                        <label for="ins-nom">Nom</label>
+                        <input type="text" id="ins-nom" placeholder="Votre nom">
+                        <span class="msg-erreur" id="err-ins-nom">Le nom est obligatoire.</span>
+                    </div>
+ 
+                    <div class="form-group">
+                        <label for="ins-email">Adresse email</label>
+                        <input type="email" id="ins-email" placeholder="votremail@exemple.com">
+                        <span class="msg-erreur" id="err-ins-email">Veuillez entrer un email valide.</span>
+                    </div>
+ 
+                    <div class="form-group">
+                        <label for="ins-mdp">Mot de passe</label>
+                        <input type="password" id="ins-mdp" placeholder="Minimum 8 caractères et 1 chiffre">
+                        <span class="msg-erreur" id="err-ins-mdp">8 caractères minimum, avec au moins une lettre et un chiffre.</span>
+                    </div>
+ 
+                    <div class="form-group">
+                        <label for="ins-mdp2">Confirmer le mot de passe</label>
+                        <input type="password" id="ins-mdp2" placeholder="Répétez le mot de passe">
+                        <span class="msg-erreur" id="err-ins-mdp2">Les mots de passe ne correspondent pas.</span>
+                    </div>
+ 
+                    <button type="submit" class="btn-auth">Créer mon compte</button>
+ 
+                    <div class="auth-success" id="success-inscription">
+                        ✓ Compte créé avec succès — Bienvenue chez SW-VYNTAZ !
+                    </div>
+                </form>
+ 
+                <p class="lien-switch">Déjà un compte ? <span id="aller-connexion">Se connecter</span></p>
+            </section>
+ 
+        </div>
+    </main>
+ 
+    <footer class="site-footer">
+        <div class="footer-produit">
+            <div class="footer-colonne">
+                <a href="accueil.html" class="footer-logo">SW-VYNTAZ</a>
+                <p class="footer-about">Votre destination premium pour le denim vintage.</p>
+            </div>
+            <div class="footer-colonne">
+                <h3>Boutique</h3>
+                <ul>
+                    <li><a href="boutique.html">Tout voir</a></li>
+                    <li><a href="jean.html">Jeans</a></li>
+                    <li><a href="accessoire.html">Accessoires</a></li>
+                </ul>
+            </div>
+            <div class="footer-colonne">
+                <h3>Informations</h3>
+                <ul>
+                    <li><a href="propos.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="livraison.html">Livraison & Retours</a></li>
+                </ul>
+            </div>
+            <div class="footer-colonne">
+                <form class="Nouveautés-form">
+                    <input type="email" placeholder="Votre email">
+                    <button type="submit">OK</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2026 SW-VYNTAZ — Créé par Ylana</p>
+        </div>
+    </footer>
+ 
+    <script src="site.js"></script>
+    <script>
+
+    /* CONNEXION / INSCRIPTION */
+ 
+    document.addEventListener('DOMContentLoaded', function () {
+ 
+        /* ONGLETS : basculer entre connexion et inscription  */
+        const tabConnexion   = document.getElementById('tab-connexion');
+        const tabInscription = document.getElementById('tab-inscription');
+        const secConnexion   = document.getElementById('section-connexion');
+        const secInscription = document.getElementById('section-inscription');
+ 
+        // Fonction qui affiche la section demandée 
+        function afficherSection(section) {
+            secConnexion.classList.remove('visible');
+            secInscription.classList.remove('visible');
+            tabConnexion.classList.remove('actif');
+            tabInscription.classList.remove('actif');
+ 
+            if (section === 'connexion') {
+                secConnexion.classList.add('visible');
+                tabConnexion.classList.add('actif');
+            } else {
+                secInscription.classList.add('visible');
+                tabInscription.classList.add('actif');
+            }
+        }
+ 
+        // Écouteurs sur les onglets 
+        tabConnexion.addEventListener('click', function () { afficherSection('connexion'); });
+        tabInscription.addEventListener('click', function () { afficherSection('inscription'); });
+ 
+        // Liens "Créer un compte"  "Se connecter" en bas de formulaire
+        document.getElementById('aller-inscription').addEventListener('click', function () { afficherSection('inscription'); });
+        document.getElementById('aller-connexion').addEventListener('click', function () { afficherSection('connexion'); });
+ 
+ 
+        /* FONCTIONS UTILITAIRES DE VALIDATION */
+ 
+        // Affiche une erreur sous un champ
+        function afficherErreur(champ, msgId) {
+            champ.classList.add('erreur');
+            document.getElementById(msgId).classList.add('visible');
+        }
+ 
+        // Efface l'erreur d'un champ
+        function effacerErreur(champ, msgId) {
+            champ.classList.remove('erreur');
+            document.getElementById(msgId).classList.remove('visible');
+        }
+ 
+        // Regex email 
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+ 
+        // Regex mot de passe : 8 car. minimum, au moins une lettre et un chiffre
+        const mdpRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+ 
+ 
+        /*VALIDATION FORMULAIRE CONNEXION */
+        const formConnexion = document.getElementById('form-connexion');
+ 
+        formConnexion.addEventListener('submit', function (event) {
+            // Empêche le rechargement de la page 
+            event.preventDefault();
+ 
+            const email = document.getElementById('co-email');
+            const mdp   = document.getElementById('co-mdp');
+            let valide  = true;
+ 
+            // Réinitialiser les erreurs
+            effacerErreur(email, 'err-co-email');
+            effacerErreur(mdp, 'err-co-mdp');
+ 
+            // Vérification email 
+            if (!emailRegex.test(email.value.trim())) {
+                afficherErreur(email, 'err-co-email');
+                valide = false;
+            }
+ 
+            // Vérification mot de passe non vide
+            if (mdp.value.trim() === '') {
+                afficherErreur(mdp, 'err-co-mdp');
+                valide = false;
+            }
+ 
+            if (valide) {
+                // Sauvegarde de l'email en localStorage 
+                localStorage.setItem('swvyntaz_user', email.value.trim());
+ 
+                // Affichage du message de succès 
+                document.getElementById('success-connexion').classList.add('visible');
+                formConnexion.reset();
+ 
+                // Redirection vers l'accueil après 1.5 secondes
+                setTimeout(function () {
+                    window.location.href = 'accueil.html';
+                }, 1500);
+            }
+        });
+ 
+ 
+        /* VALIDATION FORMULAIRE INSCRIPTION */
+        const formInscription = document.getElementById('form-inscription');
+ 
+        formInscription.addEventListener('submit', function (event) {
+            event.preventDefault(); 
+ 
+            const prenom = document.getElementById('ins-prenom');
+            const nom    = document.getElementById('ins-nom');
+            const email  = document.getElementById('ins-email');
+            const mdp    = document.getElementById('ins-mdp');
+            const mdp2   = document.getElementById('ins-mdp2');
+            let valide   = true;
+ 
+            // Réinitialiser toutes les erreurs
+            effacerErreur(prenom, 'err-ins-prenom');
+            effacerErreur(nom,    'err-ins-nom');
+            effacerErreur(email,  'err-ins-email');
+            effacerErreur(mdp,    'err-ins-mdp');
+            effacerErreur(mdp2,   'err-ins-mdp2');
+ 
+            // Vérification prénom 
+            if (prenom.value.trim() === '') {
+                afficherErreur(prenom, 'err-ins-prenom');
+                valide = false;
+            }
+ 
+            // Vérification nom
+            if (nom.value.trim() === '') {
+                afficherErreur(nom, 'err-ins-nom');
+                valide = false;
+            }
+ 
+            // Vérification email avec regex
+            if (!emailRegex.test(email.value.trim())) {
+                afficherErreur(email, 'err-ins-email');
+                valide = false;
+            }
+ 
+            // Vérification mot de passe avec regex (8 car. + lettre + chiffre)
+            if (!mdpRegex.test(mdp.value)) {
+                afficherErreur(mdp, 'err-ins-mdp');
+                valide = false;
+            }
+ 
+            // Vérification confirmation mot de passe
+            if (mdp2.value !== mdp.value) {
+                afficherErreur(mdp2, 'err-ins-mdp2');
+                valide = false;
+            }
+ 
+            if (valide) {
+                // On sauvegarde les infos utilisateur 
+                const utilisateur = {
+                    prenom: prenom.value.trim(),
+                    nom: nom.value.trim(),
+                    email: email.value.trim()
+                };
+                localStorage.setItem('swvyntaz_user', JSON.stringify(utilisateur));
+ 
+                // Affichage du message de succès
+                document.getElementById('success-inscription').classList.add('visible');
+                formInscription.reset();
+ 
+                // Redirection après 2 secondes
+                setTimeout(function () {
+                    window.location.href = 'accueil.html';
+                }, 2000);
+            }
+        });
+ 
+    });
+    </script>
+ 
+</body>
+</html>

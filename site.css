@@ -1,0 +1,647 @@
+
+/*PARTIE 1 — RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    background-color: #adaaaa;
+    line-height: 1.6;
+    color: #333;
+}
+
+
+/* PARTIE 2 — HEADER & NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(207, 204, 204, 0);
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Header au scroll — devient blanc */
+header.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.menu-header {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo SW-VYNTAZ */
+.logo {
+    display: inline-block;
+    text-decoration: none;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 600;
+    background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+}
+
+/* Liens de navigation */
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.menu a {
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: #666;
+}
+
+/* En-tête des pages catalogue */
+.site-header {
+    margin-top: 120px;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.site-header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+/* Barre catégories (Tout voir / Jeans / Accessoires) */
+.categories-nav {
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.categories-menu {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.categories-menu a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.categories-menu a:hover {
+    color: #000;
+}
+
+/* Soulignement animé sur les liens catégories */
+.categories-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #000;
+    transition: width 0.3s ease;
+}
+
+.categories-menu a:hover::after,
+.categories-menu a.active::after {
+    width: 100%;
+}
+
+
+/* PARTIE 3 — FOOTER */
+.site-footer {
+    background-color: #1a1a1a;
+    padding: 60px 0 20px;
+    color: #f0f0f0;
+    margin-top: 50px;
+}
+
+.footer-produit {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0 20px;
+    gap: 40px;
+}
+
+.footer-colonne {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* Logo dans le footer */
+.footer-logo {
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #f0f0f0;
+    display: block;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.footer-about {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.footer-colonne h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.footer-colonne ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-colonne ul li {
+    margin-bottom: 10px;
+}
+
+.footer-colonne ul li a {
+    text-decoration: none;
+    color: #888;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.footer-colonne ul li a:hover {
+    color: #fff;
+}
+
+/* Icônes réseaux sociaux */
+.footer-socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.social-link:hover {
+    color: #fff;
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Formulaire newsletter */
+.Nouveautés-form {
+    display: flex;
+    margin-top: 12px;
+}
+
+.Nouveautés-form input {
+    padding: 10px 12px;
+    border: 1px solid #444;
+    border-right: none;
+    flex: 1;
+    outline: none;
+    background: #2a2a2a;
+    color: #fff;
+    font-size: 12px;
+}
+
+.Nouveautés-form input::placeholder {
+    color: #666;
+}
+
+.Nouveautés-form button {
+    padding: 10px 18px;
+    background: #fff;
+    color: #000;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.Nouveautés-form button:hover {
+    background: #ddd;
+}
+
+/* Message de validation newsletter */
+.newsletter-msg {
+    font-size: 12px;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: none;
+}
+
+/* Ligne de copyright */
+.footer-copyright {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #2a2a2a;
+    font-size: 12px;
+    color: #555;
+}
+
+
+/* PARTIE 4 — PAGES CATALOGUE  */
+.grille-produits {
+    max-width: 1400px;
+    margin: 50px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px;
+    padding: 0 20px;
+}
+
+/* Carte produit */
+.produit-select {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.produit-select:hover {
+    transform: scale(1.03);
+}
+
+/* Conteneur image produit */
+.produit-image {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+.produit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.produit-select:hover .produit-image img {
+    transform: scale(1.05);
+}
+
+/* Infos texte sous l'image */
+.produit-info {
+    padding: 16px 12px;
+    text-align: center;
+}
+
+.produit-info h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.prix {
+    font-weight: bold;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+/* Bouton Ajouter au panier sur les grilles */
+.btn-panier {
+    width: 100%;
+    background-color: #000;
+    color: #fff;
+    border: 1px solid #000;
+    padding: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-panier:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Centrage des lignes de 2 produits */
+.classer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0 0 40px;
+}
+
+.classer .grille-produits {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 700px;
+}
+
+
+/* PARTIE 5 — PAGE PRODUIT INDIVIDUEL*/
+.collection-page {
+    margin-top: 130px;
+    padding: 20px;
+    min-height: 80vh;
+}
+
+.collection-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.collection-container-image-large {
+    flex: 1;
+}
+
+.collection-container-image-large img {
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.produit-detail {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Fil d'Ariane (Accueil / Boutique) */
+.role {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.role a {
+    text-decoration: none;
+    color: #888;
+}
+
+.role a:hover {
+    color: #000;
+}
+
+.produit-detail h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.produit-prix {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.produit-description {
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 25px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+/* Sélecteur de taille */
+.produit-options {
+    margin-bottom: 25px;
+}
+
+.produit-options label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.produit-options select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+    margin-bottom: 16px;
+    cursor: pointer;
+}
+
+/* Bouton Ajouter au panier sur page produit */
+.ajouter {
+    width: 100%;
+    padding: 18px;
+    background: #000;
+    color: #fff;
+    border: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-bottom: 25px;
+    transition: background 0.3s;
+}
+
+.ajouter:hover {
+    background: #333;
+}
+
+.produit-information {
+    font-size: 13px;
+    color: #777;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    line-height: 1.8;
+}
+
+
+/* PARTIE 6 — PAGE À PROPOS */
+.propos {
+    padding: 120px 0 80px;
+    background-color: #adaaaa;
+}
+
+.propos-produit {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+    padding: 0 40px;
+}
+
+.propos-image {
+    flex: 1;
+}
+
+.propos-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 15px 15px 0px rgba(0, 0, 0, 0.15);
+}
+
+.propos-text {
+    flex: 1;
+}
+
+.propos-text .histoire {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.propos-text h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.propos-text h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 24px 0 12px;
+}
+
+.propos-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #444;
+    margin-bottom: 14px;
+}
+
+.propos-stat {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    border-top: 1px solid #ccc;
+    padding-top: 30px;
+}
+
+.stat span {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: #000;
+}
+
+.stat p {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 4px 0 0;
+    color: #666;
+}
+
+
+/* PARTIE 7 — RESPONSIVE MOBILE */
+@media (max-width: 900px) {
+    /* Produit individuel en colonne */
+    .collection-container {
+        flex-direction: column;
+    }
+    /* À propos en colonne */
+    .propos-produit {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Cache le menu de navigation */
+    .menu {
+        display: none;
+    }
+    /* Footer en colonne */
+    .footer-produit {
+        flex-direction: column;
+    }
+    /* Grille produits en 1 colonne */
+    .grille-produits {
+        grid-template-columns: 1fr;
+    }
+    .categories-menu {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header h1 {
+        font-size: 1.8rem;
+    }
+    .produit-detail h1 {
+        font-size: 1.5rem;
+    }
+}

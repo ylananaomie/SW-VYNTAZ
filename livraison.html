@@ -1,0 +1,396 @@
+Livraison · HTML
+Copier
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="site.css">
+    <title>Livraison & Retours — SW-VYNTAZ</title>
+    <style>
+        .livraison-page {
+            margin-top: 120px;
+            padding-bottom: 80px;
+            background-color: #adaaaa;
+            min-height: 80vh;
+        }
+ 
+        .livraison-hero {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 80px 40px;
+        }
+ 
+        .livraison-hero h1 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+ 
+        .livraison-hero p {
+            font-size: 14px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 15px;
+        }
+ 
+        .livraison-contenu {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+ 
+        /* Sections accordéon */
+        .accord-item {
+            border-bottom: 1px solid #ccc;
+            overflow: hidden;
+        }
+ 
+        .accord-titre {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #000;
+            text-align: left;
+            transition: color 0.3s;
+        }
+ 
+        .accord-titre:hover {
+            color: #555;
+        }
+ 
+        .accord-icone {
+            font-size: 22px;
+            font-weight: 300;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+ 
+        .accord-item.ouvert .accord-icone {
+            transform: rotate(45deg);
+        }
+ 
+        .accord-corps {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+ 
+        .accord-item.ouvert .accord-corps {
+            max-height: 600px;
+        }
+ 
+        .accord-corps-interieur {
+            padding: 0 0 30px 0;
+            line-height: 1.9;
+            font-size: 14px;
+            color: #333;
+        }
+ 
+        .accord-corps-interieur p {
+            margin-bottom: 15px;
+        }
+ 
+        .accord-corps-interieur strong {
+            color: #000;
+        }
+ 
+        /* Tableau livraison */
+        .tableau-livraison {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+ 
+        .tableau-livraison th {
+            background: #000;
+            color: #fff;
+            padding: 12px 16px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+ 
+        .tableau-livraison td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+ 
+        .tableau-livraison tr:nth-child(even) td {
+            background: #f5f5f5;
+        }
+ 
+        /* Encadrés info */
+        .info-box {
+            background: #f0f0f0;
+            border-left: 3px solid #000;
+            padding: 20px 25px;
+            margin: 20px 0;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+ 
+        .info-box strong {
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+ 
+        @media (max-width: 600px) {
+            .livraison-contenu { padding: 40px 20px; }
+            .tableau-livraison { font-size: 12px; }
+            .tableau-livraison th, .tableau-livraison td { padding: 10px 10px; }
+        }
+    </style>
+</head>
+<body>
+ 
+    <header>
+        <nav class="lien">
+            <div class="menu-header">
+                <a href="accueil.html" class="logo">SW-VYNTAZ</a>
+                <ul class="menu">
+                    <li><a href="boutique.html">Boutique</a></li>
+                    <li><a href="propos.html">A propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="connexion.html">Connexion</a></li>
+                    <li><a href="panier.html">Panier</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+ 
+    <main class="livraison-page">
+ 
+        <div class="livraison-hero">
+            <h1>Livraison & Retours</h1>
+            <p>Tout ce que vous devez savoir sur votre commande</p>
+        </div>
+ 
+        <div class="livraison-contenu">
+ 
+            <!--  LIVRAISON -->
+            <div class="accord-item ouvert">
+                <button class="accord-titre">
+                    Informations de livraison
+                    <span class="accord-icone">+</span>
+                </button>
+                <div class="accord-corps">
+                    <div class="accord-corps-interieur">
+ 
+                        <table class="tableau-livraison">
+                            <thead>
+                                <tr>
+                                    <th>Mode de livraison</th>
+                                    <th>Délai</th>
+                                    <th>Tarif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Colissimo — France</strong></td>
+                                    <td>3 à 5 jours ouvrés</td>
+                                    <td>6,90 €</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Chronopost — France</strong></td>
+                                    <td>24 à 48 h</td>
+                                    <td>12,90 €</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Point Relais</strong></td>
+                                    <td>4 à 6 jours ouvrés</td>
+                                    <td>4,90 €</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Livraison gratuite</strong></td>
+                                    <td>3 à 5 jours ouvrés</td>
+                                    <td>Offerte dès 150 €</td>
+                                </tr>
+                            </tbody>
+                        </table>
+ 
+                        <div class="info-box">
+                            <strong>⚠ Attention — Pièces uniques</strong>
+                            Chaque pièce SW-VYNTAZ est customisée à la main. Un délai de préparation supplémentaire de 2 à 5 jours ouvrés peut s'appliquer pour les commandes sur mesure ou les nouvelles créations.
+                        </div>
+ 
+                        <p>Une fois votre commande expédiée, vous recevrez un email de confirmation avec votre numéro de suivi. Vous pouvez suivre votre colis directement sur le site du transporteur.</p>
+                        <p><strong>Zone de livraison :</strong> France métropolitaine, DOM-TOM et Europe. Pour les livraisons hors France, contactez-nous à support@swvyntaz.com.</p>
+                    </div>
+                </div>
+            </div>
+ 
+            <!--  RETOURS -->
+            <div class="accord-item">
+                <button class="accord-titre">
+                    Politique de retours
+                    <span class="accord-icone">+</span>
+                </button>
+                <div class="accord-corps">
+                    <div class="accord-corps-interieur">
+                        <p>Nous acceptons les retours dans un délai de <strong>14 jours</strong> à compter de la date de réception de votre commande.</p>
+ 
+                        <div class="info-box">
+                            <strong>Conditions de retour</strong>
+                            Le produit doit être retourné dans son état d'origine : non porté, non lavé, avec son étiquette. Tout article endommagé ou modifié ne pourra pas être remboursé.
+                        </div>
+ 
+                        <p><strong>Procédure de retour :</strong></p>
+                        <p>1. Envoyez un email à <strong>support@swvyntaz.com</strong> avec votre numéro de commande et le motif du retour.</p>
+                        <p>2. Nous vous enverrons une étiquette de retour prépayée sous 48 h.</p>
+                        <p>3. Déposez le colis en point relais ou bureau de poste.</p>
+                        <p>4. Le remboursement est effectué sous <strong>7 à 10 jours ouvrés</strong> après réception et contrôle du retour.</p>
+ 
+                        <p><strong>Note :</strong> Les frais de retour sont à la charge du client, sauf en cas de produit défectueux ou d'erreur de notre part.</p>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- ÉCHANGES -->
+            <div class="accord-item">
+                <button class="accord-titre">
+                    Échanges et tailles
+                    <span class="accord-icone">+</span>
+                </button>
+                <div class="accord-corps">
+                    <div class="accord-corps-interieur">
+                        <p>Étant donné le caractère unique de chaque pièce, <strong>les échanges de taille ne sont pas garantis</strong> — il se peut que la taille souhaitée ne soit plus disponible.</p>
+                        <p>Si vous souhaitez échanger votre article contre une autre taille :</p>
+                        <p>1. Retournez l'article selon la procédure ci-dessus.</p>
+                        <p>2. Passez une nouvelle commande pour la taille souhaitée.</p>
+                        <p>En cas de doute sur votre taille, n'hésitez pas à nous contacter avant de passer commande via le formulaire de <a href="contact.html" style="color:#000;">contact</a>.</p>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- REMBOURSEMENTS -->
+            <div class="accord-item">
+                <button class="accord-titre">
+                    Remboursements
+                    <span class="accord-icone">+</span>
+                </button>
+                <div class="accord-corps">
+                    <div class="accord-corps-interieur">
+                        <p>Le remboursement est effectué sur le moyen de paiement utilisé lors de votre commande, dans un délai de <strong>7 à 10 jours ouvrés</strong> après réception et validation du retour.</p>
+                        <p><strong>Les frais de livraison initiaux ne sont pas remboursés</strong>, sauf en cas de produit défectueux ou d'erreur de notre part.</p>
+ 
+                        <div class="info-box">
+                            <strong>Une question sur votre remboursement ?</strong>
+                            Contactez notre service client à support@swvyntaz.com — Du lundi au vendredi, de 9h à 17h. Délai de réponse : 1 à 3 jours ouvrés.
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!--  EMBALLAGE -->
+            <div class="accord-item">
+                <button class="accord-titre">
+                    Emballage & éco-responsabilité
+                    <span class="accord-icone">+</span>
+                </button>
+                <div class="accord-corps">
+                    <div class="accord-corps-interieur">
+                        <p>Fidèle à l'ADN de SW-VYNTAZ, nos emballages sont <strong>éco-responsables</strong> : boîtes en carton recyclé, papier de soie réutilisable, sans plastique.</p>
+                        <p>Chaque commande est préparée à la main avec soin, et accompagnée d'une carte de la marque.</p>
+                        <p>En choisissant SW-VYNTAZ, vous participez à une mode plus durable : chaque pièce est une seconde vie donnée à un vêtement existant.</p>
+                    </div>
+                </div>
+            </div>
+ 
+        </div><!-- fin livraison-contenu -->
+    </main>
+ 
+    <footer class="site-footer">
+        <div class="footer-produit">
+            <div class="footer-colonne">
+                <a href="accueil.html" class="footer-logo">SW-VYNTAZ</a>
+                <p class="footer-about">Votre destination premium pour le denim vintage.</p>
+                <div class="footer-socials">
+                    <a href="#">IG</a>
+                    <a href="#">FB</a>
+                    <a href="#">X</a>
+                </div>
+            </div>
+            <div class="footer-colonne">
+                <h3>Boutique</h3>
+                <ul>
+                    <li><a href="boutique.html">Tout voir</a></li>
+                    <li><a href="jean.html">Jeans</a></li>
+                    <li><a href="accessoire.html">Accessoires</a></li>
+                </ul>
+            </div>
+            <div class="footer-colonne">
+                <h3>Informations</h3>
+                <ul>
+                    <li><a href="propos.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="livraison.html">Livraison & Retours</a></li>
+                </ul>
+            </div>
+            <div class="footer-colonne">
+                <form class="Nouveautés-form">
+                    <input type="email" placeholder="Votre email">
+                    <button type="submit">OK</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2026 SW-VYNTAZ — Créé par Ylana</p>
+        </div>
+    </footer>
+ 
+    <script src="site.js"></script>
+    <script>
+
+    /* ACCORDÉON LIVRAISON */
+    document.addEventListener('DOMContentLoaded', function () {
+ 
+        // On sélectionne tous les boutons d'accordéon 
+        const boutonsTitre = document.querySelectorAll('.accord-titre');
+ 
+        // On ajoute un écouteur sur chaque bouton 
+        boutonsTitre.forEach(function (bouton) {
+            bouton.addEventListener('click', function () {
+                // On récupère l'item parent
+                const item = this.closest('.accord-item');
+ 
+                // On vérifie si cet item est déjà ouvert 
+                const estOuvert = item.classList.contains('ouvert');
+ 
+                // On ferme tous les items d'abord
+                document.querySelectorAll('.accord-item').forEach(function (i) {
+                    i.classList.remove('ouvert');
+                });
+ 
+                // Si l'item n'était pas ouvert, on l'ouvre
+                if (!estOuvert) {
+                    item.classList.add('ouvert');
+                }
+            });
+        });
+ 
+    });
+    </script>
+ 
+</body>
+</html>
